@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hermes Dashboard</title>
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">508.dev framework</p>
+          <h1>Hermes Dashboard</h1>
+        </div>
+        <div class="status-strip" id="status-strip">
+          <span class="status-dot"></span>
+          Loading
+        </div>
+      </header>
+
+      <section class="metric-grid" id="metrics" aria-label="Dashboard metrics"></section>
+
+      <section class="workspace">
+        <section class="panel main-panel">
+          <div class="panel-header">
+            <h2>Coding Agent</h2>
+            <span id="task-count"></span>
+          </div>
+          <div class="task-table" id="coding-tasks"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Hermes Control</h2>
+            <span id="hermes-status"></span>
+          </div>
+          <div class="bridge-console">
+            <div class="bridge-status-row">
+              <span class="pill" id="bridge-status">Bridge</span>
+              <button type="button" id="bridge-refresh">Refresh</button>
+            </div>
+            <label>
+              <span>Token</span>
+              <input id="bridge-token" type="password" autocomplete="off">
+            </label>
+            <label>
+              <span>Prompt</span>
+              <textarea id="bridge-prompt" rows="4">Summarize current coding-agent risks and pending approvals.</textarea>
+            </label>
+            <label>
+              <span>Run ID</span>
+              <input id="bridge-run-id" type="text" autocomplete="off">
+            </label>
+            <div class="button-row">
+              <button type="button" id="bridge-start">Start</button>
+              <button type="button" id="bridge-stop">Stop</button>
+              <button type="button" id="bridge-approve">Approve</button>
+              <button type="button" id="bridge-reject">Reject</button>
+            </div>
+            <pre id="bridge-events" aria-live="polite"></pre>
+          </div>
+        </section>
+      </section>
+
+      <section class="domain-grid" aria-label="Operator controls">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>PR Pickup</h2>
+            <span>Dashboard</span>
+          </div>
+          <label>
+            <span>Repo</span>
+            <input id="pickup-repo" type="text" autocomplete="off" placeholder="508-dev/hermes-dashboard">
+          </label>
+          <label>
+            <span>PR</span>
+            <input id="pickup-pr-number" type="number" min="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Title</span>
+            <input id="pickup-title" type="text" autocomplete="off">
+          </label>
+          <label>
+            <span>Branch</span>
+            <input id="pickup-branch" type="text" autocomplete="off">
+          </label>
+          <button type="button" id="pickup-submit">Pick Up</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Issue Triage</h2>
+            <span>Untrusted text</span>
+          </div>
+          <label>
+            <span>Repo</span>
+            <input id="issue-repo" type="text" autocomplete="off" placeholder="508-dev/hermes-dashboard">
+          </label>
+          <label>
+            <span>Issue</span>
+            <input id="issue-number" type="number" min="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Title</span>
+            <input id="issue-title" type="text" autocomplete="off">
+          </label>
+          <div class="inline-fields">
+            <label>
+              <span>Author</span>
+              <input id="issue-author" type="text" autocomplete="off">
+            </label>
+            <label>
+              <span>Assoc.</span>
+              <select id="issue-association">
+                <option value="OWNER">OWNER</option>
+                <option value="MEMBER">MEMBER</option>
+                <option value="COLLABORATOR">COLLABORATOR</option>
+                <option value="NONE">NONE</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Body</span>
+            <textarea id="issue-body" rows="3"></textarea>
+          </label>
+          <button type="button" id="issue-submit">Triage</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Slack Command</h2>
+            <span>Connector</span>
+          </div>
+          <label>
+            <span>Text</span>
+            <textarea id="slack-text" rows="3">@coding-agent pickup 508-dev/hermes-dashboard#1</textarea>
+          </label>
+          <button type="button" id="slack-submit">Normalize</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Discord Command</h2>
+            <span>Connector</span>
+          </div>
+          <label>
+            <span>Text</span>
+            <textarea id="discord-text" rows="3">/coding-agent plan 508-dev/hermes-dashboard: add a contract test</textarea>
+          </label>
+          <button type="button" id="discord-submit">Normalize</button>
+        </section>
+      </section>
+
+      <section class="domain-grid" aria-label="Framework state">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Connector Commands</h2>
+            <span id="command-count"></span>
+          </div>
+          <div class="compact-list" id="connector-commands"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Plugin Panels</h2>
+            <span id="plugin-panel-count"></span>
+          </div>
+          <div class="compact-list" id="plugin-panels"></div>
+        </section>
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <h2>Last Result</h2>
+            <span id="result-status"></span>
+          </div>
+          <pre id="operator-result" aria-live="polite"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
